@@ -1,0 +1,5 @@
+Mini Project Module -4 Mini Project 1 : Smart Chassis Vibration Analysis System Related Topics: Chassis Structures  Safety Telltales Objective: To study and design a system that detects and analyzes vibrations or stress in the car chassis to predict potential structural damage.
+Mini Project 2 : Intelligent Power Distribution Monitoring System Related Topics: Power Distribution  Safety Systems Objective: To design a model of an intelligent electrical power management system that optimizes current flow in automotive circuits .
+Expected Outcome: A conceptual design showing efficient energy management and prevention of electrical hazards using intelligent distribution algorithms.
+Concept: - The engines cooling system maintains optimum temperature, while hydraulic systems (brakes, steering) maintain pressure balance.
+Expected Outcome: A design of a unified control approach that improves reliability, safety, and performance of coolin g and hydraulic subsystems.

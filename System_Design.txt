@@ -1,0 +1,19 @@
+2. COMPONENTS
+* Vibration Data Collector: responsible for gathering data on chassis vibrations over time.
+* Power Distribution Tracker: tracks power flow in real-time and alerts the user when power distribution exceeds safe limits.
+* Data Analyzer: provides insights into the causes of vibration and potential damage, as well as recommendations for mitigating vibration-related damage.
+* Database: stores vibration data, power distribution data, and analysis results for future reference.
+* User Interface: allows researchers and safety engineers to interact with the system, view analysis results, and receive alerts.
+
+3. ARCHITECTURE DIAGRAM
+```mermaid
+flowchart TD
+    User["User Browser"] --> Frontend["Frontend / HTML+JS"]
+    Frontend --> Vibration_API["Vibration Analysis API"]
+    Frontend --> Power_API["Power Distribution API"]
+    Vibration_API --> Vibration_DB["Vibration Database"]
+    Power_API --> Power_DB["Power Distribution Database"]
+    Vibration_API --> Analyzer["Data Analyzer"]
+    Power_API --> Analyzer
+    Analyzer --> User
+```

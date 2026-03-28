@@ -1,0 +1,80 @@
+@pytest.fixture(scope="module")
+def test_app():
+    app.config["TESTING"] = True
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+    with app.app_context():
+        db.create_all()
+        yield app
+        db.drop_all()
+
+@pytest.fixture
+def client(test_app):
+    return test_app.test_client()
+
+def test_smoke(client):
+    """Test app creation and home page returns 200"""
+    response = client.get("/")
+    assert response.status_code == 200
+
+def test_unit_get_routes(client):
+    """Test GET every route, none return 500"""
+    routes = ["/", "/vibration", "/power", "/analysis"]
+    for route in routes:
+        response = client.get(route)
+        assert response.status_code != 500
+
+try:
+    from app import VibrationData, PowerDistributionData, AnalysisResult
+except ImportError:
+    pytest.skip("Models not found")
+
+def test_auth_routes(client):
+    """Test register -> login -> logout if auth routes exist"""
+    # Test register
+    response = client.post("/register", data={"username": "test", "password": "test"})
+    assert response.status_code == 200
+
+    # Test login
+    response = client.post("/login", data={"username": "test", "password": "test"})
+    assert response.status_code == 200
+
+    # Test logout
+    response = client.get("/logout")
+    assert response.status_code == 200
+
+def test_database_crud(client):
+    """Test model CRUD if SQLAlchemy models exist"""
+    # Test vibration data
+    vibration_data = VibrationData(vibration_level=10.5, timestamp=time.time())
+    db.session.add(vibration_data)
+    db.session.commit()
+    assert VibrationData.query.count() == 1
+    db.session.delete(vibration_data)
+    db.session.commit()
+    assert VibrationData.query.count() == 0
+
+    # Test power distribution data
+    power_distribution_data = PowerDistributionData(power_level=10.5, timestamp=time.time())
+    db.session.add(power_distribution_data)
+    db.session.commit()
+    assert PowerDistributionData.query.count() == 1
+    db.session.delete(power_distribution_data)
+    db.session.commit()
+    assert PowerDistributionData.query.count() == 0
+
+    # Test analysis result
+    analysis_result = AnalysisResult()
+    db.session.add(analysis_result)
+    db.session.commit()
+    assert AnalysisResult.query.count() == 1
+    db.session.delete(analysis_result)
+    db.session.commit()
+    assert AnalysisResult.query.count() == 0
+
+def test_edge_cases(client):
+    """Test empty fields and very long input (1000+ chars)"""
+    # Test empty fields
+    response = client.post("/register", data={"username": "", "password": ""})
+    assert response.status_code == 400
+
+    #

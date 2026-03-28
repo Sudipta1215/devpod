@@ -1,0 +1,57 @@
+# DevVerse - AI-Powered Virtual Development Pod
+# Requirements — RAG + CrewAI + SHAP Responsible AI edition
+
+# ── Core Streamlit ──────────────────────────────────────────────────────
+streamlit
+streamlit-mermaid
+
+# ── CrewAI (Master Agent Orchestrator) ─────────────────────────────────
+# Docs: https://docs.crewai.com/
+crewai
+crewai[tools]
+psycopg2
+# ── LangChain (RAG Framework) ──────────────────────────────────────────
+# Docs: https://python.langchain.com/docs/use_cases/question_answering/
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-groq
+
+# ── ChromaDB (Vector Store for RAG) ───────────────────────────────────
+# Docs: https://docs.trychroma.com/
+chromadb
+langchain-chroma
+
+# ── Embeddings (free, local, no API needed) ────────────────────────────
+sentence-transformers
+langchain-huggingface
+
+# ── Groq LLM API (fast, free tier available) ───────────────────────────
+# Get key: https://console.groq.com/keys
+# Docs:    https://console.groq.com/docs/openai
+groq
+
+# ── SHAP (Responsible AI — explainability & toxicity filtering) ────────
+# Docs: https://shap.readthedocs.io/en/latest/
+shap
+
+# ── HuggingFace Transformers (toxic-bert classifier for SHAP) ─────────
+# Model:  https://huggingface.co/unitary/toxic-bert
+transformers
+torch
+
+# ── PDF processing ─────────────────────────────────────────────────────
+PyPDF2
+
+# ── Environment variable management ───────────────────────────────────
+python-dotenv
+
+# ── ML / NLP utilities ─────────────────────────────────────────────────
+scikit-learn
+nltk
+numpy
+
+# ── Report generation ──────────────────────────────────────────────────
+reportlab
+boto3

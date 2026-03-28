@@ -1,0 +1,142 @@
+[
+  {
+    "from": "arch_102",
+    "to": "code_102",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_2f27fc790e0c436b85c700d9ddd9a2a2",
+    "to": "code_32c4a0ff25db46eaacf6468830adf114",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_c910e168b88a4e01ab01e349c7d1c61e",
+    "to": "code_ed375987f17c448a8c356a926674eeb8",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_44fe2ab8547d4641bc5c927cf6f58d8c",
+    "to": "code_c14f5cc4c82346a39a3e738c023e3012",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_b032d80453ae4c1abde4cf47a54ed70c",
+    "to": "code_066c5f94260f476290caf99d854073cd",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_678bea5ad8704bd69030cf96c798066e",
+    "to": "code_213aee05712747e593e8704b92e0f180",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_a27841f9966a47d2bd8ab4461a287eef",
+    "to": "code_06c0ebcd85304fca8ef142cf9eb84371",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_695baf3a767d49f8961196774656494c",
+    "to": "code_5d36af8cf8dc407badeab9dac4de2b81",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_126bf495c6614792af68ac5c5b36386e",
+    "to": "code_a5664f3fa92e42fc8a4229ac84342dcd",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_08f0efb51662449eb7b123333dcfbbe5",
+    "to": "code_590de102a2374258848a45b3efd78cc3",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_4bc83fd100514704ac03a1ef5fbbbb4f",
+    "to": "code_0a22907749f8402dae017a00807c1b04",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_13efe6bd0e4e4cfd80bc6a1742ac28ac",
+    "to": "code_c142e06706be41e6aed10432daf8309a",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_82d804bb45f548e192c00eb748329294",
+    "to": "code_5b1518d15dd44b95a74dd90059e3fab6",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_85d8b17ba68e41e896e25c06c1be6ba8",
+    "to": "code_6ccfd3d692d2409099d0ea1bb0b938c3",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_0dada94e18b24541bb515476f942c1fd",
+    "to": "code_bd5b2b807eb3427fa7cf151aff5e96f5",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_f4c22cd881394b1984e0ee07610b6f21",
+    "to": "code_20a727f303fa45d693b6ef146ffe23fe",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_dd7f6a4cc48c4e7abcb85cc0b53aa0c4",
+    "to": "code_ee7788a7924044c58e476f86afaa01f5",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_4c29f93c35d3426b87df99d142ab2751",
+    "to": "code_ffbe4a81e6184274b1edf37d89b01cd9",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_579cf554670f4074a95314f2ffed72e0",
+    "to": "code_3f12090d7c924251b4e17f5795750f14",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_1c9a987d34864b7d9b8db83f8aaae6a6",
+    "to": "code_e8a8f172aef94df3ae0024ab8f46c325",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_8d56f6a85e094f7981176aaacf690810",
+    "to": "code_01672d7c5dd04d16b86ce7f6b6c11683",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_badf9a6564a444149132c6b8b79162b7",
+    "to": "code_629ce8e589b343ea890b21c8418d103e",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_1730066a48dc48768545bc5aae6d7981",
+    "to": "code_e0c96340c11f42b88fe423a9369b0b1a",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_557d50343a654683b906748d0f59c7f3",
+    "to": "code_f6be167f19244c56860dcd06a8a2c197",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_bd736c75b7314af2b2b371d7a47cfb9e",
+    "to": "code_c52e29555d8d46d285d79bb99b9938df",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_6f46c096dcd94ab8aecda8974b7472e2",
+    "to": "code_6b9b2e0992804ceeba4931e6015204d2",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_c8a28bb57b8b40c3a88c36eca5224e1a",
+    "to": "code_dfcd071294354057a89f20911cb72841",
+    "relation": "implemented_by"
+  },
+  {
+    "from": "arch_1bafd97eca4c4513ac14b224ad47e859",
+    "to": "code_2cff0860fbb64b38b91e946f37e6f0f6",
+    "relation": "implemented_by"
+  }
+]

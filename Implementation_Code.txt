@@ -1,0 +1,250 @@
+app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///smart_chassis_vibration_analysis_system.db"
+db = SQLAlchemy(app)
+
+class VibrationData(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    vibration_level = db.Column(db.Float, nullable=False)
+    timestamp = db.Column(db.DateTime, nullable=False)
+
+class PowerDistributionData(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    power_level = db.Column(db.Float, nullable=False)
+    timestamp = db.Column(db.DateTime, nullable=False)
+
+class AnalysisResult(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    vibration_level = db.Column(db.Float, nullable=False)
+    power_level = db.Column(db.Float, nullable=False)
+    analysis_result = db.Column(db.String(200), nullable=False)
+
+def index():
+    return render_template("index.html")
+
+def collect_vibration_data():
+    vibration_level = request.form.get("vibration_level")
+    new_vibration_data = VibrationData(vibration_level=vibration_level)
+    db.session.add(new_vibration_data)
+    db.session.commit()
+    return redirect(url_for("view_vibration_data"))
+
+def view_vibration_data():
+    vibration_data = VibrationData.query.all()
+    return render_template("view_vibration_data.html", vibration_data=vibration_data)
+
+def track_power_distribution():
+    power_level = request.form.get("power_level")
+    new_power_distribution_data = PowerDistributionData(power_level=power_level)
+    db.session.add(new_power_distribution_data)
+    db.session.commit()
+    return redirect(url_for("view_power_distribution_data"))
+
+def view_power_distribution_data():
+    power_distribution_data = PowerDistributionData.query.all()
+    return render_template("view_power_distribution_data.html", power_distribution_data=power_distribution_data)
+
+def analyze_data():
+    vibration_level = request.form.get("vibration_level")
+    power_level = request.form.get("power_level")
+    new_analysis_result = AnalysisResult(vibration_level=vibration_level, power_level=power_level, analysis_result="Analysis Result")
+    db.session.add(new_analysis_result)
+    db.session.commit()
+    return redirect(url_for("view_analysis_results"))
+
+def view_analysis_results():
+    analysis_results = AnalysisResult.query.all()
+    return render_template("view_analysis_results.html", analysis_results=analysis_results)
+
+app.add_url_rule("/", view_func=index)
+app.add_url_rule("/collect_vibration_data", view_func=collect_vibration_data, methods=["POST"])
+app.add_url_rule("/view_vibration_data", view_func=view_vibration_data)
+app.add_url_rule("/track_power_distribution", view_func=track_power_distribution, methods=["POST"])
+app.add_url_rule("/view_power_distribution_data", view_func=view_power_distribution_data)
+app.add_url_rule("/analyze_data", view_func=analyze_data, methods=["POST"])
+app.add_url_rule("/view_analysis_results", view_func=view_analysis_results)
+
+with app.app_context():
+    db.create_all()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+FILE: requirements.txt
+```makefile
+Flask
+Flask-SQLAlchemy
+```
+
+FILE: static/style.css
+```css
+/* Premium SaaS-style UI */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2em;
+}
+
+section {
+    background-color: #f7f7f7;
+    padding: 1em;
+    margin-bottom: 1em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label {
+    margin-bottom: 0.5em;
+}
+
+input[type="text"], input[type="number"] {
+    padding: 0.5em;
+    margin-bottom: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+
+button[type="submit"] {
+    background-color: #333;
+    color: #fff;
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 0.25em;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #444;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.5em;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+td {
+    background-color: #fff;
+}
+
+.split-screen {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.split-screen .left {
+    width: 50%;
+    background-color: #f7f7f7;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+
+.split-screen .right {
+    width: 50%;
+    background-color: #f7f7f7;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+
+/* Auth pages */
+.auth-page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-page .left {
+    width: 50%;
+    background-color: #f7f7f7;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+
+.auth-page .right {
+    width: 50%;
+    background-color: #f7f7f7;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.25em;
+}
+
+/* Responsive design */
+@media only screen and (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    section {
+        margin-bottom: 1em;
+    }
+
+    .split-screen {
+        flex-direction: column;
+    }
+
+    .split-screen .left, .split-screen .right {
+        width: 100%;
+        margin-bottom: 1em;
+    }
+
+    .auth-page {
+        flex-direction: column;
+    }
+
+    .auth-page .left, .auth-page .right {
+        width: 100%;
+        margin-bottom: 1em;
+    }
+}
+
+/* More styles */
+.button-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-group button
